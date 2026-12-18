@@ -43,7 +43,7 @@ module.exports = function pages(app, { siteName, siteUrl, contactEmail, adsenseC
   <title>${esc(title)} – ${esc(siteName)}</title>
   <meta name="description" content="${esc(desc)}">
   <link rel="canonical" href="${esc(siteUrl)}/${slug}">
-  <link rel="stylesheet" href="/css/retro.css">
+  <link rel="stylesheet" href="/css/retro.css?v=${esc(version || '')}">
   ${adHead}</head>
 <body>
   ${nav}
