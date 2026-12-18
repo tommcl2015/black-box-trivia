@@ -1,0 +1,86 @@
+# Christmas trivia: films, songs, stories, traditions around the world, food and history
+# --- Christmas films & TV ---
+ent|1|In "Home Alone", what is the name of the boy left behind at Christmas?|Kevin McCallister|Kevin Malone;Buzz McCallister;Kevin Arnold|Kevin
+ent|1|Which Christmas film stars Will Ferrell as a man raised by Santa's elves?|Elf|The Santa Clause;Jingle All the Way;Fred Claus
+ent|2|In "Elf", what is the name of Will Ferrell's character?|Buddy|Bernard;Walter;Max|Buddy the Elf
+ent|2|In which city does most of "Elf" take place?|New York|Chicago;Boston;Toronto|New York City;NYC
+ent|2|In "Home Alone 2: Lost in New York", which city does Kevin end up in by mistake?|New York|Chicago;Miami;Paris|New York City;NYC
+ent|2|Which actor plays the man who becomes Santa in "The Santa Clause" (1994)?|Tim Allen|Billy Bob Thornton;Vince Vaughn;Steve Martin
+ent|2|In "It's a Wonderful Life", what is the name of George Bailey's guardian angel?|Clarence|Gabriel;Henry;Joseph|Clarence Odbody
+ent|2|According to "It's a Wonderful Life", what happens every time a bell rings?|An angel gets his wings|A wish comes true;A baby is born;It starts to snow|An angel earns his wings
+ent|2|Which 1988 action film, set at a Christmas Eve office party, is endlessly debated as a Christmas movie?|Die Hard|Lethal Weapon;Gremlins;Home Alone
+ent|3|In "Die Hard", in which Los Angeles skyscraper does the action take place?|Nakatomi Plaza|Wayne Tower;Gennaro Tower;Century Tower|Nakatomi Tower;Nakatomi
+ent|2|What does Ralphie want for Christmas in "A Christmas Story"?|A Red Ryder BB gun|A sled;A bicycle;A puppy|BB gun;Red Ryder BB gun;Red Ryder
+ent|3|In "A Christmas Story", what "major award" does Ralphie's father win?|A leg lamp|A turkey;A new car;A television|Leg lamp;A lamp shaped like a leg
+ent|2|Which 1993 stop-motion film follows Jack Skellington into Christmas Town?|The Nightmare Before Christmas|Corpse Bride;Beetlejuice;Coraline|Nightmare Before Christmas
+ent|2|In "The Muppet Christmas Carol", which Muppet plays Bob Cratchit?|Kermit the Frog|Fozzie Bear;Gonzo;Rizzo the Rat|Kermit
+ent|3|Which actor plays Scrooge in "The Muppet Christmas Carol" (1992)?|Michael Caine|Patrick Stewart;Bill Murray;Jim Carrey
+ent|2|Which 2003 British romantic comedy has Hugh Grant as the prime minister?|Love Actually|The Holiday;Notting Hill;Four Weddings and a Funeral
+ent|3|In "Love Actually", what Christmas version of a song does ageing rocker Billy Mack release?|Christmas Is All Around|Last Christmas;All I Want for Christmas Is You;Merry Christmas Everyone
+ent|1|What colour is the Grinch?|Green|Red;Blue;Purple
+ent|2|What is the name of the Grinch's dog?|Max|Fido;Rex;Buddy
+ent|2|By how many sizes does the Grinch's heart grow on Christmas morning?|Three|Two;Five;Ten|3
+ent|2|Which 1964 stop-motion TV special features the Island of Misfit Toys?|Rudolph the Red-Nosed Reindeer|Frosty the Snowman;The Little Drummer Boy;Santa Claus Is Comin' to Town|Rudolph
+ent|2|Which 1965 Peanuts TV special features a small, sad Christmas tree?|A Charlie Brown Christmas|It's the Great Pumpkin, Charlie Brown;Snoopy Come Home;A Boy Named Charlie Brown|Charlie Brown Christmas
+ent|2|In the TV special "Frosty the Snowman", what brings Frosty to life?|A magic hat|A magic scarf;A carrot nose;A wish|Hat;A hat;A silk hat
+ent|2|In "The Polar Express", what is the first gift of Christmas?|A sleigh bell|A snow globe;A toy train;A teddy bear|Bell;A bell
+ent|3|Which actor plays several roles in "The Polar Express", including the conductor?|Tom Hanks|Jim Carrey;Robin Williams;Tim Allen
+ent|1|What do children in North America traditionally leave out for Santa?|Milk and cookies|Tea and toast;Juice and cake;Hot chocolate|Cookies and milk;Cookies
+# --- Christmas music ---
+ent|2|Which singer released "All I Want for Christmas Is You" in 1994?|Mariah Carey|Whitney Houston;Celine Dion;Madonna
+ent|2|Which duo released "Last Christmas" in 1984?|Wham!|Pet Shop Boys;Tears for Fears;Eurythmics|Wham
+ent|2|Whose recording of "White Christmas" is the best-selling single of all time?|Bing Crosby|Frank Sinatra;Dean Martin;Perry Como|Crosby
+ent|3|Who wrote the song "White Christmas"?|Irving Berlin|Cole Porter;George Gershwin;Richard Rodgers
+ent|3|Which band recorded "Fairytale of New York" with Kirsty MacColl?|The Pogues|U2;The Cranberries;Thin Lizzy|Pogues
+ent|3|Which singer recorded "Rockin' Around the Christmas Tree" when she was just 13?|Brenda Lee|Connie Francis;Patsy Cline;Dolly Parton
+ent|2|Which Tchaikovsky ballet is a Christmas favourite?|The Nutcracker|Swan Lake;The Sleeping Beauty;Giselle|Nutcracker
+art|2|Which carol, first performed in Austria in 1818, was originally "Stille Nacht"?|Silent Night|O Holy Night;O Christmas Tree;Away in a Manger
+art|3|Which Christmas song was first published in 1857 as "One Horse Open Sleigh"?|Jingle Bells|Sleigh Ride;Winter Wonderland;Let It Snow!
+art|2|In "The Twelve Days of Christmas", what is given on the first day?|A partridge in a pear tree|Two turtle doves;Five gold rings;A golden goose|Partridge in a pear tree;A partridge
+art|2|In "The Twelve Days of Christmas", what is given on the fifth day?|Five gold rings|Five French hens;Five swans a-swimming;Five geese a-laying|Gold rings
+art|4|How many gifts are given in total across "The Twelve Days of Christmas"?|364|78;144;300|Three hundred and sixty-four
+# --- Christmas stories ---
+art|2|In "A Christmas Carol", what is the name of Bob Cratchit's youngest son?|Tiny Tim|Little Bob;Peter;Fred|Tim
+art|3|How many ghosts visit Scrooge in "A Christmas Carol", counting Jacob Marley?|Four|Three;Two;Five|4
+art|3|What is the name of Scrooge's cheerful nephew in "A Christmas Carol"?|Fred|Tim;Jacob;Bob
+art|3|In which year was Charles Dickens's "A Christmas Carol" first published?|1843|1812;1865;1901
+art|2|In which C.S. Lewis book has the White Witch made it always winter but never Christmas?|The Lion, the Witch and the Wardrobe|Prince Caspian;The Hobbit;The Magician's Nephew|The Lion the Witch and the Wardrobe
+art|2|In the poem "A Visit from St. Nicholas", how many reindeer pull Santa's sleigh?|Eight|Six;Nine;Twelve|8
+art|2|Which red-nosed reindeer first appeared in a 1939 booklet given away by a department store?|Rudolph|Blitzen;Comet;Cupid
+art|4|For which US department store was Rudolph the Red-Nosed Reindeer created?|Montgomery Ward|Macy's;Sears;Gimbels
+# --- History of Christmas ---
+his|2|In which country did the decorated Christmas tree tradition begin, before spreading across Europe?|Germany|England;Sweden;Italy
+his|2|Which queen's German husband, Prince Albert, helped make the Christmas tree popular in Britain?|Queen Victoria|Elizabeth I;Queen Anne;Mary II|Victoria
+his|3|The real Saint Nicholas was a bishop in Myra. In which modern country is Myra?|Turkey|Greece;Netherlands;Italy|Türkiye
+his|3|Which Dutch name for Saint Nicholas gave English the name "Santa Claus"?|Sinterklaas|Sint Maarten;Zwarte Piet;Kris Kringle
+his|3|Which cartoonist drew the jolly, round Santa for Harper's Weekly in the 1800s?|Thomas Nast|Norman Rockwell;Charles Schulz;Haddon Sundblom|Nast
+his|3|Who commissioned the first commercial Christmas card, in London in 1843?|Henry Cole|Charles Dickens;Prince Albert;Rowland Hill
+his|3|Which country sends a giant Christmas tree to London's Trafalgar Square every year as a thank-you for wartime help?|Norway|Sweden;Denmark;Canada
+his|3|In which year did the Apollo 8 astronauts send a Christmas Eve broadcast while orbiting the Moon?|1968|1965;1969;1972
+sci|3|NORAD started tracking Santa on Christmas Eve in 1955 after a newspaper advert misprinted what?|A phone number|A radio frequency;A date;An address|Telephone number;Phone number
+# --- Christmas around the world ---
+geo|2|Which region of Finland is known as the home of Santa Claus?|Lapland|Karelia;Uusimaa;Åland
+geo|3|In which Finnish city is Santa Claus Village, on the Arctic Circle?|Rovaniemi|Helsinki;Oulu;Tampere
+geo|2|What postal code does Canada Post use for Santa's address at the North Pole?|H0H 0H0|N0R 7H1;X0X 0X0;S4N 7A1|H0H0H0;HOH OHO
+geo|3|In which country is a giant straw goat built in the town of Gävle every Christmas?|Sweden|Norway;Finland;Denmark
+geo|3|In which country is a bucket of KFC a popular Christmas dinner?|Japan|South Korea;Philippines;China
+geo|3|In which country does a kindly witch called La Befana bring children gifts?|Italy|Spain;Greece;Portugal
+geo|3|In Iceland, how many mischievous Yule Lads visit children in the days before Christmas?|13|7;12;24|Thirteen
+geo|3|What is the name of the horned creature of Alpine folklore who punishes naughty children at Christmas?|Krampus|Grýla;La Befana;Belsnickel
+geo|3|In Mexico, which candlelit processions re-enact Mary and Joseph's search for shelter?|Las Posadas|Día de Muertos;La Tomatina;Carnaval|Posadas
+geo|2|On which date do many Orthodox churches, including in Russia and Serbia, celebrate Christmas?|7 January|6 December;24 December;1 January|January 7;Jan 7
+# --- Food, drink & sport ---
+spo|1|What is the main meat in a traditional British Christmas dinner?|Turkey|Ham;Goose;Beef
+spo|2|What rich Christmas drink is made with milk, cream, sugar and eggs?|Eggnog|Mulled wine;Wassail;Hot toddy|Egg nog
+spo|2|What hot, spiced red wine is sold at European Christmas markets?|Mulled wine|Sangria;Eggnog;Punch|Glühwein;Gluhwein;Glögg;Glogg
+spo|2|What is the German fruit bread dusted with icing sugar eaten at Christmas?|Stollen|Panettone;Lebkuchen;Strudel
+spo|2|What is the tall, domed Christmas bread from Milan?|Panettone|Pandoro;Stollen;Focaccia
+spo|3|Which French Christmas cake is shaped like a log?|Bûche de Noël|Galette des rois;Tarte Tatin;Croquembouche|Buche de Noel;Yule log
+spo|2|What is traditionally hidden in a British Christmas pudding for luck?|A coin|A ring;A bean;A thimble|Coin;Sixpence;A sixpence
+spo|2|In which sport is the Boxing Day Test in Melbourne a famous fixture?|Cricket|Rugby;Tennis;Horse racing
+spo|3|Which North American league has played games on Christmas Day since 1947?|NBA|NHL;NFL;MLB|National Basketball Association
+# --- Christmas science & nature ---
+sci|2|Mistletoe grows on trees and takes water and nutrients from them. What kind of plant is it?|A parasite|A fern;A cactus;A moss|Parasitic plant;Parasite;Hemiparasite;Parasitic
+sci|2|Which plant with bright red leaves, native to Mexico, is a Christmas favourite?|Poinsettia|Holly;Amaryllis;Christmas cactus
+sci|2|Reindeer are the only deer in which both males and females grow what?|Antlers|Hooves;Tusks;Manes
+sci|3|Which gift of the Magi is a resin from Boswellia trees?|Frankincense|Myrrh;Gold;Amber

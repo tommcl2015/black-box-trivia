@@ -90,6 +90,20 @@ module.exports = [
 
   // ---------------- Entertainment ----------------
   {
+    slug: 'christmas', cat: 'ent', title: 'Christmas trivia',
+    desc: 'Christmas trivia questions with answers: Christmas films and songs, A Christmas Carol, Santa, traditions around the world, food and history.',
+    src: [['053-christmas.txt']], match: /christmas|santa|reindeer|rudolph|scrooge|grinch|whoville|yule|nativity/i, exclude: /christmas island|santa fe|santa monica|santa cruz|santa clara|santa barbara|santiago/i,
+    intro: [
+      'Christmas trivia is a holiday tradition of its own: films everybody has seen a dozen times, songs that come back every December, and customs that are very different from one country to the next.',
+      'This set covers the classic films and TV specials, Christmas music, A Christmas Carol and other stories, the history of Santa and the Christmas tree, and how the holiday is celebrated around the world. It is a good round for a family gathering or an office party.'
+    ],
+    facts: [
+      'Canada Post answers letters to Santa sent to the North Pole, postal code H0H 0H0.',
+      'Every year since 1947, Norway has given London a Christmas tree for Trafalgar Square as thanks for Britain\'s help in the Second World War.',
+      'NORAD began tracking Santa in 1955, after a newspaper advert misprinted a phone number and children reached the air-defence command centre instead.'
+    ]
+  },
+  {
     slug: 'the-simpsons', cat: 'ent', title: 'The Simpsons trivia',
     desc: 'The Simpsons trivia questions with answers: Springfield, the family, famous episodes, catchphrases and side characters.',
     src: [['031-ent-simpsons.txt']],

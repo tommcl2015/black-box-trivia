@@ -389,3 +389,16 @@ table.lb.founder .muted { font-weight: normal; font-size: 12px; }
 @media (max-width: 640px) { .library-links { margin: 16px 12px 0; } }
 .library-links h2 { font-size: 15px; margin: 8px 0 4px; }
 .library-links p { margin: 4px 0; }
+
+/* ---- playable daily quiz ---- */
+.dq-opts { gap: 6px 8px; }
+.dq-opts .opt { font: inherit; font-size: 13px; background: #fff; color: #000; border: 2px solid #000; border-radius: 6px; padding: 4px 10px; cursor: pointer; text-align: left; }
+.dq-opts .opt:hover:not(:disabled) { background: #000; color: #fff; }
+.dq-opts .opt:disabled { cursor: default; opacity: .55; }
+.dq-opts .opt.right { opacity: 1; background: #000; color: #fff; }
+.dq-opts .opt.right::after { content: " \2714"; }
+.dq-opts .opt.wrong { opacity: 1; text-decoration: line-through; }
+.dq-opts .opt.wrong::after { content: " \2718"; }
+#dq-grid { font-size: 20px; line-height: 1.2; margin: 4px 0; }
+#dq-progress { position: sticky; bottom: 0; background: #fff; padding: 4px 0; margin: 0; }
+.dq.js .tq-item:not(.done) details, .dq.js .pq-item:not(.done) details { display: none; }

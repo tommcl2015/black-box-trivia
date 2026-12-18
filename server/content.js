@@ -43,6 +43,62 @@ const PICS = [
   ['road-signs-and-symbols', 'Road signs and symbols quiz', q => q.pr === 'signs', 'What does each sign or symbol mean?']
 ];
 
+
+// Daily quiz: tap to answer, keep score, share a Wordle-style result. Works without this script too (answers in <details>).
+const DQ_SCRIPT = `(function(){
+  var box = document.querySelector('.dq'); if (!box) return;
+  box.classList.add('js');
+  var date = box.getAttribute('data-date'), n = box.getAttribute('data-num'), key = 'bbt-daily-' + date;
+  var items = Array.prototype.slice.call(box.querySelectorAll('.tq-item,.pq-item'));
+  var marks = items.map(function(){ return null; });
+  try { var saved = JSON.parse(localStorage.getItem(key) || 'null'); if (saved && saved.length === items.length) marks = saved; } catch (e) {}
+  function lock(i, pick) {
+    var li = items[i], btns = li.querySelectorAll('button.opt');
+    for (var k = 0; k < btns.length; k++) {
+      var b = btns[k]; b.disabled = true;
+      if (b.getAttribute('data-ok')) b.classList.add('right');
+      if (k === pick && !b.getAttribute('data-ok')) b.classList.add('wrong');
+    }
+    li.classList.add('done'); var d = li.querySelector('details'); if (d) d.open = true;
+  }
+  function grid() {
+    var out = '';
+    marks.forEach(function(m, i){ out += (m && m.ok ? '\u{1F7E9}' : '\u{1F7E5}') + ((i + 1) % 5 === 0 && i < marks.length - 1 ? '\\n' : ''); });
+    return out;
+  }
+  function update() {
+    var done = marks.filter(function(m){ return m; }).length, score = marks.filter(function(m){ return m && m.ok; }).length;
+    document.getElementById('dq-progress').textContent = done && done < items.length ? 'Score so far: ' + score + ' out of ' + done + '. ' + (items.length - done) + ' to go.' : '';
+    if (done === items.length) {
+      var r = document.getElementById('dq-result'); r.hidden = false;
+      document.getElementById('dq-score').textContent = score + ' out of ' + items.length + (score === items.length ? '. A perfect day!' : score >= items.length - 3 ? '. Great work!' : '.');
+      document.getElementById('dq-grid').textContent = grid();
+    }
+    try { localStorage.setItem(key, JSON.stringify(marks)); } catch (e) {}
+  }
+  items.forEach(function(li, i){
+    var btns = li.querySelectorAll('button.opt');
+    for (var k = 0; k < btns.length; k++) (function(k){
+      btns[k].addEventListener('click', function(){
+        if (marks[i]) return;
+        marks[i] = { ok: !!btns[k].getAttribute('data-ok'), k: k }; lock(i, k); update();
+        if (window.gtag && marks.every(function(m){ return m; })) gtag('event', 'daily_quiz_complete', { quiz: n });
+      });
+    })(k);
+    if (marks[i]) lock(i, marks[i].k);
+  });
+  update();
+  document.getElementById('dq-share').addEventListener('click', function(){
+    var score = marks.filter(function(m){ return m && m.ok; }).length;
+    var text = 'Black Box Trivia daily quiz #' + n + ': ' + score + '/' + items.length + '\\n' + grid() + '\\nhttps://blackboxtrivia.com/daily-quiz';
+    var note = document.getElementById('dq-copied');
+    if (navigator.share) { navigator.share({ text: text }).catch(function(){}); if (window.gtag) gtag('event', 'daily_quiz_share', { method: 'share' }); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ note.textContent = 'Copied! Paste it into a chat.'; }, function(){ note.textContent = text; });
+    else note.textContent = text;
+    if (window.gtag) gtag('event', 'daily_quiz_share', { method: 'copy' });
+  });
+})();`;
+
 module.exports = function content(app, { page, esc, bank, siteName }) {
   const text = bank.filter(q => !q.img), pics = bank.filter(q => q.img);
   const byText = new Map(); for (const q of text) if (!byText.has(norm(q.q))) byText.set(norm(q.q), q);
@@ -50,13 +106,17 @@ module.exports = function content(app, { page, esc, bank, siteName }) {
   const send = body => (req, res) => res.type('html').set('Cache-Control', 'public, max-age=600').send(body());
 
   // ---------- question rendering ----------
-  const qItem = (q, seed) => {
+  // Options: plain text on library pages; tappable buttons on the daily quiz (play=true).
+  const optsHtml = (q, opts, play) => !opts ? '' : play
+    ? `<p class="tq-opts dq-opts">${opts.map((o, i) => `<button type="button" class="opt"${o === q.a ? ' data-ok="1"' : ''}>${'ABCD'[i]}. ${esc(o)}</button>`).join(' ')}</p>`
+    : `<p class="tq-opts">${opts.map((o, i) => `<span>${'ABCD'[i]}. ${esc(o)}</span>`).join(' ')}</p>`;
+  const qItem = (q, seed, play) => {
     const opts = q.w && q.w.length ? shuffled([q.a, ...q.w.slice(0, 3)], rng(seed + q.id)) : null;
-    return `<li class="tq-item"><p class="tq">${esc(q.q)} <span class="muted">(${CATS[q.c] ? CATS[q.c] + ', ' : ''}${DIFF[q.d] || ''})</span></p>${opts ? `<p class="tq-opts">${opts.map((o, i) => `<span>${'ABCD'[i]}. ${esc(o)}</span>`).join(' ')}</p>` : ''}<details><summary>Show answer</summary><p>Answer: <b>${esc(q.a)}</b></p></details></li>`;
+    return `<li class="tq-item"><p class="tq">${esc(q.q)} <span class="muted">(${CATS[q.c] ? CATS[q.c] + ', ' : ''}${DIFF[q.d] || ''})</span></p>${optsHtml(q, opts, play)}<details><summary>Show answer</summary><p>Answer: <b>${esc(q.a)}</b></p></details></li>`;
   };
-  const picItem = (q, seed) => {
+  const picItem = (q, seed, play) => {
     const opts = q.w && q.w.length ? shuffled([q.a, ...q.w.slice(0, 3)], rng(seed + q.img)) : null;
-    return `<li class="pq-item"><img src="${esc(q.img)}" alt="Picture question: ${esc(q.q)}" width="192" height="128" loading="lazy"><p class="tq">${esc(q.q)}</p>${opts ? `<p class="tq-opts">${opts.map((o, i) => `<span>${'ABCD'[i]}. ${esc(o)}</span>`).join(' ')}</p>` : ''}<details><summary>Show answer</summary><p>Answer: <b>${esc(q.a)}</b></p></details></li>`;
+    return `<li class="pq-item"><img src="${esc(q.img)}" alt="Picture question: ${esc(q.q)}" width="192" height="128" loading="lazy"><p class="tq">${esc(q.q)}</p>${optsHtml(q, opts, play)}<details><summary>Show answer</summary><p>Answer: <b>${esc(q.a)}</b></p></details></li>`;
   };
   const crumbs = parts => `<p class="crumbs">${parts.map(([h, t]) => h ? `<a href="${h}">${esc(t)}</a>` : esc(t)).join(' › ')}</p>`;
 
@@ -129,18 +189,30 @@ module.exports = function content(app, { page, esc, bank, siteName }) {
     const r = rng('daily' + date), qs = [];
     for (const c of Object.keys(CATS)) qs.push(...shuffled(text.filter(q => q.c === c && q.w && q.d <= 3 && q.q.length < 160), r).slice(0, 2));
     const rounds = shuffled([...new Set(pics.map(q => q.pr))], r).slice(0, 3);
-    const pq = rounds.map(pr => shuffled(pics.filter(q => q.pr === pr && q.d <= 3), r)[0]).filter(Boolean);
+    const pq = rounds.map(pr => shuffled(pics.filter(q => q.pr === pr && q.d <= 3 && q.w && q.w.length), r)[0]).filter(Boolean);
     return { qs: shuffled(qs, r), pq };
   };
+  const num = date => Math.round((Date.parse(date) - Date.parse(LAUNCH)) / 864e5) + 1;
   const dailyPage = date => {
     const { qs, pq } = dailyQs(date), isToday = date === today(), list = days();
-    return page(isToday ? 'daily-quiz' : `daily-quiz/${date}`, isToday ? 'Daily quiz' : `Daily quiz: ${fmt(date)}`, `${siteName} daily quiz for ${fmt(date)}: twelve trivia questions and three picture questions, with answers.`, `
+    return page(isToday ? 'daily-quiz' : `daily-quiz/${date}`, isToday ? 'Daily quiz' : `Daily quiz: ${fmt(date)}`, `${isToday ? `A new free trivia quiz every day from ${siteName}: twelve questions from six categories plus a picture round, with answers. Play, score yourself and share your result.` : `${siteName} daily quiz for ${fmt(date)}: twelve trivia questions and three picture questions, with answers.`}`, `
         ${crumbs([['/daily-quiz', 'Daily quiz'], [null, fmt(date)]])}
-        <h2>Daily quiz: ${esc(fmt(date))}</h2>
-        <p>Twelve questions, two from each category, plus three picture questions. A new quiz appears every day at midnight (Eastern time). Keep score: 15 out of 15 is a perfect day.</p>
-        <ol class="tq-list">${qs.map(q => qItem(q, 'daily' + date)).join('\n')}</ol>
+        <h2>Daily quiz #${num(date)}: ${esc(fmt(date))}</h2>
+        <p>Twelve questions, two from each category, plus three picture questions. Tap an answer to lock it in, then share your score. A new quiz appears every day at midnight (Eastern time).</p>
+        <div class="dq" data-date="${date}" data-num="${num(date)}">
+        <ol class="tq-list">${qs.map(q => qItem(q, 'daily' + date, true)).join('\n')}</ol>
         <h3>Picture round</h3>
-        <ol class="pq-list">${pq.map(q => picItem(q, 'daily' + date)).join('\n')}</ol>
+        <ol class="pq-list" start="${qs.length + 1}">${pq.map(q => picItem(q, 'daily' + date, true)).join('\n')}</ol>
+        </div>
+        <p id="dq-progress" class="muted" aria-live="polite"></p>
+        <div id="dq-result" class="dyk" hidden>
+          <h3>Your score</h3>
+          <p id="dq-score"></p>
+          <pre id="dq-grid"></pre>
+          <p><button type="button" id="dq-share" class="btn">Share my score</button> <span id="dq-copied" class="muted"></span></p>
+          <p class="muted">Come back tomorrow for a new quiz.</p>
+        </div>
+        <script>${DQ_SCRIPT}</script>
         <p>Want more? <a href="/">Start a game</a> and challenge your friends, or browse the <a href="/trivia">trivia library</a>.</p>
         ${list.length > 1 ? `<h3>Previous quizzes</h3><ul>${list.filter(d => d !== date).slice(0, 30).map(d => `<li><a href="/daily-quiz/${d}">${esc(fmt(d))}</a></li>`).join('')}</ul>` : ''}`);
   };
@@ -164,7 +236,7 @@ module.exports = function content(app, { page, esc, bank, siteName }) {
   const homeLinks = `<section class="library-links" aria-label="More trivia">
       <h2>More from ${esc(siteName)}</h2>
       <p><a href="/daily-quiz">Daily quiz</a> · <a href="/trivia">Trivia library</a> (${TOPICS.length} topics) · <a href="/picture-quiz">Picture quizzes</a> (${PICS.length} rounds) · <a href="/guides">Guides</a></p>
-      <p class="muted">Popular: ${['world-war-2', 'the-simpsons', 'harry-potter', 'movie-titles-in-other-words', 'english-expressions', 'kids-trivia'].map(s => TOPICS.find(t => t.slug === s)).filter(Boolean).map(t => `<a href="/trivia/${t.slug}">${esc(t.title)}</a>`).join(' · ')} · <a href="/picture-quiz/flags">Flags quiz</a> · <a href="/picture-quiz/racing-circuits">Racing circuits</a></p>
+      <p class="muted">Popular: ${['christmas', 'world-war-2', 'the-simpsons', 'harry-potter', 'movie-titles-in-other-words', 'english-expressions', 'kids-trivia'].map(s => TOPICS.find(t => t.slug === s)).filter(Boolean).map(t => `<a href="/trivia/${t.slug}">${esc(t.title)}</a>`).join(' · ')} · <a href="/picture-quiz/flags">Flags quiz</a> · <a href="/picture-quiz/racing-circuits">Racing circuits</a></p>
     </section>`;
 
   const urls = ['/daily-quiz', '/trivia', ...TOPICS.map(t => `/trivia/${t.slug}`), '/picture-quiz', ...PICS.map(p => `/picture-quiz/${p[0]}`), '/guides', ...GUIDES.map(g => `/guides/${g.slug}`)];
