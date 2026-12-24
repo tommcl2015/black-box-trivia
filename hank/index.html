@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frontline Command</title>
+<meta name="claude:search" content="A realistic top-down 3D real-time strategy war game against a computer opponent. A ten-level campaign unlocks new units step by step, with star ratings. In single battles players pick a real place on a world map, choose an urban, rural, forest, arctic, desert or tropical setting, place a base, tanks, airplanes and troops, command from above or take direct control of one soldier or vehicle, press start and destroy the enemy base. Real elevation data, photo textures, shadows and a dark olive sidebar with radar. Open source, in the style of classic RTS base building games.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700;800&family=Saira+Stencil+One&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#262d22;--deep:#171c15;--key:#3c4735;--ink:#f1ecda;--dim:#b9bda6;--go:#ff8a2b;--ok:#9fd45f;--bad:#ff6a52}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.35 "Barlow",system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 216px;grid-template-rows:minmax(0,1fr);overflow:hidden;user-select:none;-webkit-user-select:none}
+h1,h2{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:700 15px/1.1 "Barlow",system-ui,sans-serif;color:var(--ink);background:var(--key);border:0;border-radius:6px;min-height:44px;padding:6px 10px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:1px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button[aria-pressed=true],.go{background:var(--go);color:#1c1409}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:relative;overflow:hidden;background:#0b0e0a}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#hud{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wait{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;font-size:18px;background:#0b0e0a;padding:20px;z-index:3}#wait i{display:block;width:240px;max-width:70vw;height:8px;border-radius:4px;background:var(--key);overflow:hidden}#ld{display:block;height:100%;width:0;background:var(--go)}
+#goal{position:absolute;left:10px;top:10px;max-width:min(330px,70%);background:#171c15d9;padding:7px 12px;border-radius:6px;pointer-events:none}
+#msg{position:absolute;left:50%;top:118px;transform:translateX(-50%);font-weight:800;font-size:17px;width:max-content;max-width:90%;text-align:center;text-shadow:0 0 4px #000,0 1px 3px #000;pointer-events:none}
+#cmd{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+#cmd button{pointer-events:auto;background:#262d22ee;font-size:14px}#cmd button[aria-pressed=true],#cmd #c-ctl{background:var(--go);color:#1c1409}#over .rn{margin:-6px 0 14px}
+#start{position:absolute;right:10px;top:10px;font-size:20px;min-height:52px;padding:8px 22px;box-shadow:0 3px 0 #9c4a0c}
+#goal{max-width:min(330px,calc(100% - 200px))!important}
+#over{position:absolute;inset:0;overflow:auto;display:flex;background:#0b0e0a66}
+#over[hidden],[hidden]{display:none!important}
+#over>div{margin:auto;width:min(560px,calc(100% - 24px));background:var(--bg);border-radius:12px;padding:clamp(16px,4vw,28px)}
+#over h1{font-size:clamp(34px,6vw,50px)}#over h2{font-size:32px}
+#over p{margin:8px 0 14px;color:var(--dim);font-size:16px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+#over h3{font:700 16px "Barlow",sans-serif;margin:10px 0 6px}#over ul{margin:0;padding-left:20px;font-size:15px}
+#over>div{width:min(680px,calc(100% - 24px))}
+#world{position:relative;border-radius:8px;overflow:hidden}#atlas{display:block;width:100%}
+#world button{position:absolute;width:44px;height:44px;min-height:0;padding:0;margin:-22px 0 0 -22px;background:none;border-radius:50%}
+#world button::before{content:"";position:absolute;inset:14px;border-radius:50%;background:#fff;border:3px solid #171c15;box-shadow:0 0 0 2px #fff}
+#world button[aria-pressed=true]::before{inset:9px;background:var(--go);box-shadow:0 0 0 3px #fff}
+#over .two{grid-template-columns:1fr 1fr;margin:12px 0}#over h2{margin-top:4px}
+#lv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 16px}#lv button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px;padding:6px 2px;font-size:14px}#lv b{font-size:20px}
+#over i{font-style:normal;color:#ffffff38}#over i.on{color:#ffcf4a}#lv button[aria-pressed=true] i{color:#1c140955}#lv button[aria-pressed=true] i.on{color:#fff6d0}.big{font-size:44px;line-height:1;margin:10px 0}
+#over .st{list-style:none;padding:0;margin:0 0 12px}.st li{padding:2px 0}.st li::before{content:"★";color:#ffcf4a;margin-right:8px}
+#over .place{margin:8px 0 0;font-size:16px;min-height:3em}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.row .go{font-size:18px;padding:10px 26px}
+</style>
+<div id="stage"><canvas id="cv" aria-label="Battlefield"></canvas><canvas id="hud"></canvas>
+  <div id="goal" role="status"></div><div id="msg" role="status"></div>
+  <div id="cmd">
+    <button id="c-map" aria-pressed="false">Whole map</button><button id="c-ctl" class="go" hidden>Take control</button><button id="c-next" hidden>Next unit</button><button id="c-fol" aria-pressed="false" hidden>Army follows</button><button id="c-all">All army</button><button id="c-box" aria-pressed="false">Box select</button><button id="c-am" aria-pressed="false">Attack move</button><button id="c-stop">Stop</button>
+    <button id="c-rep" hidden>Repair</button><button id="c-sell" hidden>Sell</button><button id="c-air" hidden>Airstrike</button><button id="c-x" hidden>Cancel</button>
+  </div>
+  <button id="start" class="go" hidden>Start battle</button>
+  <div id="over" hidden></div>
+  <div id="wait"><div>Loading the battlefield</div><i><b id="ld"></b></i></div>
+</div>
+<style>
+#side{display:flex;flex-direction:column;gap:8px;padding:8px;background:var(--bg);overflow:hidden}
+#mini{width:100%;aspect-ratio:64/44;display:block;background:#0b0e0a;border-radius:4px;cursor:pointer;touch-action:none}
+#res{display:flex;justify-content:space-between;align-items:baseline}
+#cr{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+#cr::before{content:"$"}
+#pwt{font-size:14px;font-weight:700}#pwt.low{color:var(--bad)}
+#pw{height:8px;border-radius:4px;background:var(--deep);overflow:hidden}#pw i{display:block;height:100%;background:var(--ok)}
+#tabs{display:grid;grid-template-columns:repeat(4,auto);gap:4px}#items p{grid-column:1/-1;margin:6px;color:var(--dim)}#tabs button{font-size:13px;padding:4px 1px}
+#items{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-content:start;grid-auto-rows:max-content;scrollbar-width:thin}
+#items button{position:relative;overflow:hidden;padding:4px 3px 6px;display:flex;flex-direction:column;align-items:center;font-size:14px;background:var(--key);color:var(--ink)}
+#items canvas{width:68px;height:48px}
+#items small{font-size:13px;font-weight:500;color:var(--dim)}
+#items u{position:absolute;left:0;bottom:0;height:5px;background:var(--go)}
+#items em{position:absolute;right:4px;top:3px;font:800 14px "Barlow",sans-serif;background:var(--go);color:#1c1409;border-radius:4px;padding:1px 6px}
+#items em:empty{display:none}
+#items .rdy{box-shadow:inset 0 0 0 3px var(--go)}
+#sys{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#side .top{display:grid;gap:7px}
+@media(max-width:620px){
+ body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 246px}
+ #side{display:grid;grid-template-columns:126px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:6px}
+ #side .top{grid-row:1/4;align-content:start}#res{flex-direction:column}
+ #items{display:flex;overflow:auto hidden;align-items:stretch}#items button{flex:0 0 94px;justify-content:center}
+ #sys button{min-height:44px}
+}
+@media(max-height:560px) and (min-width:621px){#items canvas{width:50px;height:35px}}
+</style>
+<div id="side">
+  <div class="top"><canvas id="mini" width="256" height="176" aria-label="Radar map"></canvas>
+  <div id="res"><span id="cr">0</span><span id="pwt"></span></div><div id="pw"><i></i></div></div>
+  <div id="tabs"><button data-t="b" aria-pressed="true">Base</button><button data-t="i" aria-pressed="false">Troops</button><button data-t="v" aria-pressed="false">Vehicles</button><button data-t="a" aria-pressed="false">Air</button></div>
+  <div id="items"></div>
+  <div id="sys"><button id="pause">Menu</button><button id="snd">Sound on</button></div>
+</div>
+<script src="three.min.js"></script>
+<script src="terrain.js"></script>
+<script src="world.js"></script>
+<script src="models.js"></script>
+<script src="sound.js"></script>
+<script src="view.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
