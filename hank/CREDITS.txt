@@ -1,0 +1,65 @@
+FRONTLINE COMMAND: THIRD-PARTY MATERIAL
+
+three.min.js     three.js r160, MIT licence, https://github.com/mrdoob/three.js
+tex/*.jpg        Ground photo textures from ambientCG, CC0 public domain, https://ambientcg.com
+                 (taken from the demo projects of Terrain3D and HTerrain for Godot, resized)
+tex/*.png        Leaf photos from EZ-Tree, MIT licence, resized (full notice below)
+world.js         Coastlines: Natural Earth 1:110m, public domain, packaged by world-atlas (ISC)
+
+terrain.js       Real elevation, cropped, resampled and rescaled:
+  la             SRTM 30 m, public domain, from the TopoToolbox DEM collection (bigtujunga)
+  taal           SRTM 30 m, public domain, TopoToolbox DEM collection (taalvolcano)
+  tibet          SRTM 90 m, public domain, TopoToolbox DEM collection
+  utah           Speed, C. (2020). Interpreting Fluvial Processes from Channel-Belt Deposits, Utah 2018. NCALM.
+                 Distributed by OpenTopography. https://doi.org/10.5069/G9J964J3
+  helens         Mount St. Helens elevation model, US Geological Survey, from the VTK example data
+  tenn           Jacksboro fault elevation model, from the Matplotlib sample data
+  svalbard       (c) Norwegian Polar Institute, Terrengmodell Svalbard, CC BY 4.0, https://doi.org/10.21334/NPOLAR.2014.DCE53A47
+
+Vehicle names identify the real vehicles that the original models follow. No manufacturer made or endorses this game.
+
+--- EZ-Tree licence ---
+MIT License
+
+Copyright (c) 2024 Daniel Greenheck
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- three.js licence ---
+The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
